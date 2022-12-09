@@ -62,7 +62,11 @@ To interact with the Physical device, a __Logical device__ must be configurated 
 
 With this, the queue can now be configured, using the logical device and the index of needed queue with a `VkQueue` structure and `vkGetDeviceQueue` function, because in this case it's only one queue create for a family queue. If there are more queues, you have to used `vkGetDeviceQueue2`.
 
+<br>
+
 ## Work in progress ..
+
+<br>
 
 ## 4. Command pool - command buffer
 .
