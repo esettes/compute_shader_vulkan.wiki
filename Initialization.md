@@ -64,26 +64,22 @@ To interact with the Physical device, a __Logical device__ must be configurated 
 
 With this, the queue can now be configured, using the logical device and the index of needed queue with a `VkQueue` structure and `vkGetDeviceQueue` function, because in this case it's only one queue create for a family queue. If there are more queues, you have to used `vkGetDeviceQueue2`.
 
-## 3. Command pool - command buffer (?)
+## 4. Command pool - command buffer
 .
 
-## 3. Shader module
+## 5. Shader module
+
+Shader bindings
+
+Pipeline layout and descriptor set 
+
+### 6. Pipeline
 .
 
-### 3. Shader bindings
-
-Pipeline layout and descriptoor set
-
-### 3. Pipeline
+### 7. Submit info
 .
 
-### 3. Command buffer
-.
-
-### 3. Submit info
-.
-
-### 3. Synchronization
+### 8. Synchronization
 
 Fences are objects used to synchronize the CPU and GPU.
 
