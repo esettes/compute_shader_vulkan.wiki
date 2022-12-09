@@ -1,5 +1,3 @@
-## Initialization
-
 ## 1. Create an instance
 
 The very first thing needed is to create an instance, which is the connection between the application and the Vulkan library. Some details about the application it's specifies to the driver here.
