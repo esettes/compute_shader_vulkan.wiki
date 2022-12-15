@@ -14,9 +14,7 @@ void	create_instance(void)
 }
 ```` 
 
-Vulkan's goal is to achieve the best possible performance, so it doesn't handle any kind of exception. If the app crashes, you don't know why. To enable exception or malpractice handling, Vulkan has some type of layers that enable different types of debugging and exception handling. This layers must be declared in the instance. Besides, you also need to create exception handlers throughout the program.
-
-You can check the avaible layers with `vkEnumerateInstanceLayerProperties`.
+Validation layers are defined here.
 
 ## 2. Physical device
 
@@ -35,9 +33,22 @@ void	get_physical_device()
 }
 ```
 
-## 3. Queue and Logical device
+Contains two important aspects:
+- Memory: When we want to allocate memory to the resources, it must be handled through the physical device. 
+- Queues: Process commands submitted to the GPU in FIFO order.
 
-A __queue__ is the way that an application and the device communicate. A physical device may support different types of queues that originate from different queue families and each family of queues allows only a subset of commands. For example, there could be a queue family that only allows processing of compute commands or one that only allows memory transfer related commands.
+## 3. Queues
+
+A __queue__ is the way that an application and the device communicate. When we submit a command, we'll have to submit it to a queue.
+
+A physical device may support different types of queues that originate from different queue families and each family of queues allows only a subset of commands, in another words, each family queues have many queues. 
+
+> Example family queues:
+> - Graphics: Family that process graphic commands.
+> - Compute: Famlily for processing compute shaders(generic commands).
+> - Transfer: Family for processing data transfer operations.
+
+Family queues can be and often are combinations of these.
 
 Enumerate the supported family queues for the device and then obtain the index for the queue (or queues) needed for the application.
 
@@ -58,9 +69,18 @@ void	create_device_and_compute_queue(void)
 	}
 ```
 
-To interact with the Physical device, a __Logical device__ must be configurated and created. This is where the family queues are specified. If more than one different configuration is needed, several logical devices can be created for the same physical device.
+## 4. Logical Device
 
-With this, the queue can now be configured, using the logical device and the index of needed queue with a `VkQueue` structure and `vkGetDeviceQueue` function, because in this case it's only one queue create for a family queue. If there are more queues, you have to used `vkGetDeviceQueue2`.
+To interact with the Physical device, a __Logical device__ must be configurated and created, because we can't interact directly with it. It acts as an interface to the physical device. 
+
+Most Vulkan objects are created on the device, and we use the reference to the Logical device to state which device to create those objects on.
+
+This is where the family queues are specified, the needed extensions and where device features are enabled(e.g. Geometry Shader, anisotropy, wide lines, etc). 
+
+In Vulkan 1.1 Validation Layers are defined here(depracated).
+
+If more than one different configuration is needed, several logical devices can be created for the same physical device.
+
 
 <br>
 
