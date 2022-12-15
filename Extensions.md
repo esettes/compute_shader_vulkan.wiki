@@ -1,4 +1,3 @@
-# Extensions
 
 Since Vulkan is cross-platform, it don't understand what a "window" is, because different systems have different window definitions. So Vulkan uses extensions to add window functionality.
 
